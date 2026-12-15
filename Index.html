@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHRISTI – Clothing Store</title>
+<title>Urban Threads – Clothing Store</title>
 <meta name="description" content="Fresh fashion for men, women and kids. Browse our latest arrivals and message us directly.">
 <style>
   :root{
@@ -21,7 +21,7 @@
   /* ---------- Header ---------- */
   header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-  .logo{font-weight:800;font-size:1.5rem;letter-spacing:3px;color:var(--brand);text-decoration:none}
+  .logo{font-weight:800;font-size:1.45rem;letter-spacing:.5px;color:var(--brand);text-decoration:none}
   .logo span{color:var(--ink)}
   nav ul{display:flex;gap:26px;list-style:none;align-items:center}
   nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;transition:color .2s}
@@ -76,7 +76,8 @@
   .tools input:focus,.tools select:focus{border-color:var(--brand)}
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
-  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;animation:pop .45s both}
+  @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(35,32,42,.16)}
   .thumb{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
   .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -145,43 +146,6 @@
   .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#23202a;color:#fff;padding:12px 24px;border-radius:999px;transition:transform .35s;z-index:200;font-weight:600}
   .toast.show{transform:translate(-50%,0)}
 
-  /* ---------- Scroll effects & extras ---------- */
-  section{scroll-margin-top:90px}
-  .progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--brand));z-index:300;transition:width .1s linear}
-  .marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:.88rem;font-weight:600;padding:8px 0}
-  .marquee .track{display:inline-flex;animation:slide 40s linear infinite}
-  .marquee .track span{padding-right:70px}
-  .marquee:hover .track{animation-play-state:paused}
-  @keyframes slide{to{transform:translateX(-50%)}}
-  header.site{transition:box-shadow .3s}
-  header.site.scrolled{box-shadow:0 6px 20px rgba(35,32,42,.12)}
-  nav a.active{color:var(--brand)}
-  .reveal{opacity:0;translate:0 34px;transition:opacity .7s ease,translate .7s ease}
-  .reveal.in{opacity:1;translate:0 0}
-  .card.reveal{transition:transform .25s,box-shadow .25s,opacity .7s ease,translate .7s ease}
-  .hero::after{transform:translateY(var(--py,0px))}
-  .hero::before{transform:translateY(calc(var(--py,0px) * -.6))}
-  .heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.2rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .2s;color:#8d8795;z-index:2;line-height:1}
-  .heart:hover{transform:scale(1.15)}
-  .heart.on{color:var(--brand)}
-  .fab{position:fixed;right:18px;width:52px;height:52px;border-radius:50%;border:0;display:none;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60;text-decoration:none;color:#fff;transition:transform .2s,opacity .3s}
-  .fab:hover{transform:translateY(-3px)}
-  .fab.wa{bottom:88px;background:#25d366}
-  .fab.wa.show{display:flex}
-  .fab.top{bottom:24px;background:var(--brand);display:flex;opacity:0;pointer-events:none}
-  .fab.top.show{opacity:1;pointer-events:auto}
-  .socials{display:flex;gap:12px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
-  .socials a{color:#fff;text-decoration:none;font-weight:600;border:1px solid #5a5565;padding:6px 18px;border-radius:999px;transition:.2s}
-  .socials a:hover{background:var(--brand);border-color:var(--brand)}
-  table.size{width:100%;border-collapse:collapse;text-align:center}
-  table.size th,table.size td{padding:10px;border-bottom:1px solid var(--line)}
-  table.size th{background:var(--bg)}
-  @media (prefers-reduced-motion:reduce){
-    .reveal{opacity:1;translate:none;transition:none}
-    .marquee .track,.hero-art div{animation:none}
-    html{scroll-behavior:auto}
-  }
-
   @media(max-width:820px){
     .hero .container,.two,.detail{grid-template-columns:1fr}
     .hero-art{display:none}
@@ -194,18 +158,14 @@
 </head>
 <body>
 
-<div class="progress" id="progress"></div>
-<div class="marquee" id="marquee"><div class="track" id="track"></div></div>
-
 <header class="site">
   <div class="container nav">
-    <a href="#top" class="logo" id="logoText">SHRISTI</a>
+    <a href="#top" class="logo" id="logoText">Urban<span>Threads</span></a>
     <nav>
       <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
       <ul id="navList">
         <li><a href="#shop">Shop</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="#" data-sizeguide>Size guide</a></li>
         <li><button class="btn btn-ghost btn-sm" id="ownerBtn">Owner Login</button></li>
       </ul>
     </nav>
@@ -241,19 +201,19 @@
   </div>
 
   <div class="container perks">
-    <div class="perk reveal"><span class="ic">🧵</span><div><b>Quality fabric</b><small>Checked item by item</small></div></div>
-    <div class="perk reveal"><span class="ic">💬</span><div><b>Chat to order</b><small>Message us anytime</small></div></div>
-    <div class="perk reveal"><span class="ic">🚚</span><div><b>Delivery available</b><small>Ask us for details</small></div></div>
-    <div class="perk reveal"><span class="ic">🔁</span><div><b>Easy exchange</b><small>Size not right? Tell us</small></div></div>
+    <div class="perk"><span class="ic">🧵</span><div><b>Quality fabric</b><small>Checked item by item</small></div></div>
+    <div class="perk"><span class="ic">💬</span><div><b>Chat to order</b><small>Message us anytime</small></div></div>
+    <div class="perk"><span class="ic">🚚</span><div><b>Delivery available</b><small>Ask us for details</small></div></div>
+    <div class="perk"><span class="ic">🔁</span><div><b>Easy exchange</b><small>Size not right? Tell us</small></div></div>
   </div>
 
   <section id="shop">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="section-head">
         <h2>Our collection</h2>
         <p>Tap any item to see details and ask about it.</p>
       </div>
-      <div class="toolbar reveal">
+      <div class="toolbar">
         <div class="chips" id="chips"></div>
         <div class="tools">
           <input type="text" id="search" placeholder="Search clothes…" aria-label="Search">
@@ -270,17 +230,17 @@
 
   <section class="about" id="contact">
     <div class="container two">
-      <div class="reveal">
+      <div>
         <h2 id="aboutTitle">Visit or message us</h2>
         <p style="margin-top:10px" id="aboutText">We are a family-run clothing shop. Found something you like? Send us a message with the item name and your size and we will get back to you.</p>
         <ul class="info">
-          <li>📍 <span id="infoAddress"></span> · <a id="mapLink" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">View map</a></li>
+          <li>📍 <span id="infoAddress"></span></li>
           <li>📞 <span id="infoPhone"></span></li>
           <li>🕒 <span id="infoHours"></span></li>
         </ul>
         <div style="margin-top:20px" id="waWrap"></div>
       </div>
-      <form class="box reveal" id="msgForm">
+      <form class="box" id="msgForm">
         <label>Your name
           <input type="text" id="mName" required maxlength="60" placeholder="e.g. Anita">
         </label>
@@ -300,14 +260,8 @@
 </main>
 
 <footer>
-  <div class="container">
-    <div class="socials" id="socials"></div>
-    © <span id="year"></span> <span id="footName"></span>. All rights reserved.
-  </div>
+  <div class="container">© <span id="year"></span> <span id="footName"></span>. All rights reserved.</div>
 </footer>
-
-<a class="fab wa" id="fabWa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">💬</a>
-<button class="fab top" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 
 <!-- Product detail -->
 <dialog id="productDlg">
@@ -390,32 +344,10 @@
     </div>
     <label>Address <input type="text" id="sAddr" maxlength="120"></label>
     <label>Opening hours <input type="text" id="sHours" maxlength="80"></label>
-    <label>Offer / announcement banner <span class="hint">scrolls across the top; leave blank to hide</span>
-      <input type="text" id="sAnn" maxlength="140"></label>
-    <div class="grid2">
-      <label>Facebook page link <input type="text" id="sFb" maxlength="200" placeholder="https://facebook.com/..."></label>
-      <label>Instagram link <input type="text" id="sIg" maxlength="200" placeholder="https://instagram.com/..."></label>
-    </div>
     <label>Change owner PIN <span class="hint">leave blank to keep the current one</span>
       <input type="password" id="sPin" minlength="4" autocomplete="new-password"></label>
     <button class="btn btn-primary" type="submit">Save settings</button>
   </form>
-</dialog>
-
-<!-- Size guide -->
-<dialog id="sizeDlg" class="narrow">
-  <div class="dlg-head"><h3>Size guide</h3><button class="x" data-close aria-label="Close">×</button></div>
-  <div class="dlg-body">
-    <table class="size">
-      <tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th></tr>
-      <tr><td>S</td><td>36–38</td><td>28–30</td></tr>
-      <tr><td>M</td><td>38–40</td><td>30–32</td></tr>
-      <tr><td>L</td><td>40–42</td><td>32–34</td></tr>
-      <tr><td>XL</td><td>42–44</td><td>34–36</td></tr>
-      <tr><td>XXL</td><td>44–46</td><td>36–38</td></tr>
-    </table>
-    <p class="hint">Approximate body measurements. Fit can vary by item, so message us if you are unsure.</p>
-  </div>
 </dialog>
 
 <div class="toast" id="toast"></div>
@@ -425,19 +357,16 @@
 "use strict";
 
 /* ===================== STORAGE ===================== */
-var K = { items:"ut_items", msgs:"ut_msgs", cfg:"sh_cfg_v2", auth:"ut_owner", wish:"sh_wish" };
+var K = { items:"ut_items", msgs:"ut_msgs", cfg:"ut_cfg", auth:"ut_owner" };
 var DEFAULT_CFG = {
-  shopName:"SHRISTI",
+  shopName:"Urban Threads",
   tagline:"Quality clothing for men, women and kids at friendly prices. Browse, pick your favourite and message us — we reply fast!",
   currency:"Rs.",
   phone:"98XXXXXXXX",
   whatsapp:"",
   address:"Main Road, Your City",
   hours:"Sun–Fri, 9:00 AM – 7:00 PM",
-  announce:"🎉 Welcome to SHRISTI – new arrivals every week! Tap any item and message us to order 💬",
-  facebook:"",
-  instagram:"",
-  pin:"9845305422"      // owner password (can be changed in Shop settings)
+  pin:"1234"            // CHANGE THIS after first login (Shop settings)
 };
 
 function load(key, fallback){
@@ -453,7 +382,6 @@ var cfg   = Object.assign({}, DEFAULT_CFG, load(K.cfg, {}));
 var items = load(K.items, null);
 var msgs  = load(K.msgs, []);
 var isOwner = sessionStorage.getItem(K.auth) === "1";
-var wish = load(K.wish, []);
 
 /* Demo placeholder pictures (SVG) so the shop never looks empty */
 function art(c1, c2, emoji){
@@ -488,18 +416,6 @@ function toast(t){
 }
 function findItem(id){ return items.filter(function(i){ return i.id === id; })[0]; }
 function digits(s){ return String(s).replace(/\D/g,""); }
-function safeUrl(u){ return /^https?:\/\//i.test(u || "") ? u : ""; }
-function toggleWish(id){
-  var n = wish.indexOf(id);
-  if(n > -1) wish.splice(n,1); else wish.push(id);
-  save(K.wish, wish); renderChips();
-  if(state.cat === "__wish"){ renderGrid(); }
-  else {
-    var b = document.querySelector('[data-heart="'+id+'"]');
-    if(b){ b.classList.toggle("on", n === -1); b.textContent = n === -1 ? "♥" : "♡"; }
-  }
-  toast(n > -1 ? "Removed from saved" : "Saved ♥");
-}
 
 /* ===================== RENDER SHOP ===================== */
 var state = { cat:"All", q:"", sort:"new" };
@@ -508,12 +424,12 @@ function renderChips(){
   var cats = ["All"].concat(Array.from(new Set(items.map(function(i){ return i.cat; }))));
   $("chips").innerHTML = cats.map(function(c){
     return '<button class="chip'+(c===state.cat?' active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
-  }).join("") + '<button class="chip'+(state.cat==="__wish"?' active':'')+'" data-cat="__wish">♥ Saved'+(wish.length?' ('+wish.length+')':'')+'</button>';
+  }).join("");
 }
 
 function renderGrid(){
   var list = items.filter(function(i){
-    var okCat = state.cat === "All" || (state.cat === "__wish" ? wish.indexOf(i.id) > -1 : i.cat === state.cat);
+    var okCat = state.cat === "All" || i.cat === state.cat;
     var q = state.q.trim().toLowerCase();
     var okQ = !q || (i.name + " " + i.desc + " " + i.cat).toLowerCase().indexOf(q) > -1;
     return okCat && okQ;
@@ -523,10 +439,6 @@ function renderGrid(){
   if(state.sort === "high") list.sort(function(a,b){ return eff(b)-eff(a); });
   if(state.sort === "new")  list.sort(function(a,b){ return b.ts - a.ts; });
 
-  if(!list.length && state.cat === "__wish"){
-    $("grid").innerHTML = '<div class="empty">♥ No saved items yet. Tap the heart on any item to save it.</div>';
-    return;
-  }
   if(!list.length){
     $("grid").innerHTML = '<div class="empty">😕 No items found. Try another search or category.'+(isOwner?'<br>Use “Add item” to list your first product.':'')+'</div>';
     return;
@@ -542,13 +454,11 @@ function renderGrid(){
     var admin = isOwner ? '<div class="card-actions">'+
         '<button class="btn btn-ghost btn-sm" data-edit="'+i.id+'">Edit</button>'+
         '<button class="btn btn-danger btn-sm" data-del="'+i.id+'">Delete</button></div>' : '';
-    return '<article class="card reveal" data-open="'+i.id+'">'+
-      '<div class="thumb"><img loading="lazy" src="'+esc(i.imgs[0]||art("#ccc","#eee","👕"))+'" alt="'+esc(i.name)+'">'+badge+
-      '<button class="heart'+(wish.indexOf(i.id)>-1?' on':'')+'" data-heart="'+i.id+'" aria-label="Save item">'+(wish.indexOf(i.id)>-1?'♥':'♡')+'</button></div>'+
+    return '<article class="card" data-open="'+i.id+'" style="animation-delay:'+(idx*60)+'ms">'+
+      '<div class="thumb"><img loading="lazy" src="'+esc(i.imgs[0]||art("#ccc","#eee","👕"))+'" alt="'+esc(i.name)+'">'+badge+'</div>'+
       '<div class="card-body"><span class="cat">'+esc(i.cat)+'</span><h3>'+esc(i.name)+'</h3>'+
       '<div class="price">'+price+'</div><div class="sizes">'+sizes+'</div>'+admin+'</div></article>';
   }).join("");
-  observeReveals();
 }
 
 function renderItemSelect(){
@@ -573,19 +483,6 @@ function renderShopInfo(){
   $("heroArt").innerHTML = items.slice(0,2).map(function(i){
     return '<div style="background-image:url(\''+String(i.imgs[0]||"").replace(/'/g,"%27")+'\')"></div>';
   }).join("");
-
-  var ann = cfg.announce ? '<span>'+esc(cfg.announce)+'</span>' : '';
-  $("marquee").style.display = ann ? "" : "none";
-  $("track").innerHTML = new Array(11).join(ann);   /* 10 copies = two identical halves for a seamless loop */
-
-  var soc = [];
-  if(safeUrl(cfg.facebook))  soc.push('<a target="_blank" rel="noopener" href="'+esc(safeUrl(cfg.facebook))+'">Facebook</a>');
-  if(safeUrl(cfg.instagram)) soc.push('<a target="_blank" rel="noopener" href="'+esc(safeUrl(cfg.instagram))+'">Instagram</a>');
-  $("socials").innerHTML = soc.join("");
-
-  var fw = $("fabWa");
-  if(wa){ fw.href = "https://wa.me/" + wa; fw.classList.add("show"); } else { fw.classList.remove("show"); }
-  $("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(cfg.address);
 }
 
 function renderAll(){
@@ -609,8 +506,6 @@ function openProduct(id){
     '<p class="desc">'+esc(i.desc||"")+'</p>'+
     '<button class="btn btn-primary" data-ask="'+i.id+'">💬 Ask about this item</button>'+
     (digits(cfg.whatsapp) ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/'+digits(cfg.whatsapp)+'?text='+encodeURIComponent("Hi! I am interested in: "+i.name)+'">WhatsApp us</a>' : '')+
-    '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(i.name+" – "+cfg.currency+" "+(onSale?i.sale:i.price)+" at "+cfg.shopName)+'">↗ Share with a friend</a>'+
-    '<a class="btn btn-ghost" href="#" data-sizeguide>📏 Size guide</a>'+
     '</div></div>';
   $("productDlg").showModal();
 }
@@ -691,8 +586,6 @@ document.addEventListener("click", function(e){
   var t = e.target;
   var el;
 
-  if((el = t.closest("[data-sizeguide]"))){ e.preventDefault(); $("sizeDlg").showModal(); return; }
-  if((el = t.closest("[data-heart]"))){ toggleWish(Number(el.dataset.heart)); return; }
   if((el = t.closest("[data-close]"))){ el.closest("dialog").close(); return; }
 
   if((el = t.closest("[data-edit]"))){ e.stopPropagation(); openItemForm(Number(el.dataset.edit)); return; }
@@ -748,18 +641,11 @@ $("ownerBtn").addEventListener("click", function(){
   if(isOwner){ toast("You are already in owner mode"); $("navList").classList.remove("open"); return; }
   $("pin").value = ""; $("loginDlg").showModal(); setTimeout(function(){ $("pin").focus(); }, 50);
 });
-var fails = 0, lockedUntil = 0;
 $("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
-  var now = Date.now();
-  if(now < lockedUntil){ toast("Too many wrong tries. Wait "+Math.ceil((lockedUntil-now)/1000)+" seconds."); return; }
   if($("pin").value === String(cfg.pin)){
-    fails = 0; $("loginDlg").close(); setOwner(true); toast("Welcome back, owner!");
-  } else {
-    fails++;
-    if(fails >= 5){ lockedUntil = now + 30000; fails = 0; toast("Too many wrong tries. Locked for 30 seconds."); }
-    else toast("Wrong PIN, try again");
-  }
+    $("loginDlg").close(); setOwner(true); toast("Welcome back, owner!");
+  } else { toast("Wrong PIN, try again"); }
 });
 $("logoutBtn").addEventListener("click", function(){ setOwner(false); toast("Logged out"); });
 
@@ -823,7 +709,6 @@ $("settingsBtn").addEventListener("click", function(){
   $("sName").value = cfg.shopName; $("sCur").value = cfg.currency; $("sTag").value = cfg.tagline;
   $("sPhone").value = cfg.phone; $("sWa").value = cfg.whatsapp; $("sAddr").value = cfg.address;
   $("sHours").value = cfg.hours; $("sPin").value = "";
-  $("sAnn").value = cfg.announce || ""; $("sFb").value = cfg.facebook || ""; $("sIg").value = cfg.instagram || "";
   $("settingsDlg").showModal();
 });
 $("settingsForm").addEventListener("submit", function(e){
@@ -835,54 +720,13 @@ $("settingsForm").addEventListener("submit", function(e){
   cfg.whatsapp = digits($("sWa").value);
   cfg.address  = $("sAddr").value.trim();
   cfg.hours    = $("sHours").value.trim();
-  cfg.announce = $("sAnn").value.trim();
-  cfg.facebook = $("sFb").value.trim();
-  cfg.instagram= $("sIg").value.trim();
   if($("sPin").value) cfg.pin = $("sPin").value;
   save(K.cfg, cfg);
   $("settingsDlg").close(); renderAll(); toast("Settings saved");
 });
 
-/* ===================== SCROLL EFFECTS ===================== */
-var io = null;
-if("IntersectionObserver" in window){
-  io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-    });
-  }, {threshold:0.12, rootMargin:"0px 0px -40px 0px"});
-}
-function observeReveals(){
-  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
-    if(io) io.observe(el); else el.classList.add("in");
-  });
-}
-
-var navSections = [$("shop"), $("contact")];
-var ticking = false;
-function onScroll(){
-  var y = window.scrollY || document.documentElement.scrollTop;
-  var h = document.documentElement.scrollHeight - window.innerHeight;
-  $("progress").style.width = (h > 0 ? y / h * 100 : 0) + "%";
-  document.querySelector("header.site").classList.toggle("scrolled", y > 10);
-  $("toTop").classList.toggle("show", y > 500);
-  document.querySelector(".hero").style.setProperty("--py", (Math.min(y, 700) * 0.25) + "px");
-  var current = "";
-  navSections.forEach(function(s){ if(s.getBoundingClientRect().top < 140) current = s.id; });
-  document.querySelectorAll("#navList a[href^='#']:not([data-sizeguide])").forEach(function(a){
-    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
-  });
-  ticking = false;
-}
-window.addEventListener("scroll", function(){
-  if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
-}, {passive:true});
-$("toTop").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
-
 renderAll();
-observeReveals();
-onScroll();
 })();
 </script>
 </body>
-                                                                                                              </html>
+</html>
